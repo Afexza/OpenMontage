@@ -136,10 +136,21 @@ function renderRail(s) {
       : st.status === "failed" ? "failed" : "";
     const icon = STAGE_ICONS[st.status] || String(pendingIndex);
     if (!STAGE_ICONS[st.status]) pendingIndex += 1;
+    const isSelected = selectedStage === st.name;
     const node = el("div", {
-      class: `stage ${cls}${selectedStage === st.name ? " selected" : ""}${st.undeclared ? " undeclared" : ""}`,
+      class: `stage ${cls}${isSelected ? " selected" : ""}${st.undeclared ? " undeclared" : ""}`,
       title: st.undeclared ? `"${st.name}" ran but isn't declared by this pipeline's manifest` : null,
+      role: "button",
+      tabindex: "0",
+      "aria-label": `${st.name} stage - ${st.status}. Click or press Enter to toggle details.`,
+      "aria-expanded": isSelected ? "true" : "false",
       onclick: () => toggleDrawer(st.name),
+      onkeydown: (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleDrawer(st.name);
+        }
+      },
     },
       el("span", { class: "line" }),
       el("span", { class: "node" }, icon),
