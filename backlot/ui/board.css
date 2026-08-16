@@ -871,6 +871,8 @@ a.backlink:hover { color: var(--text-2); }
 /* stage nodes are interactive on the real board */
 .stage { cursor: pointer; border-radius: 8px; padding: 4px 2px; transition: background .15s; }
 .stage:hover { background: rgba(255,255,255,.025); }
+.stage:focus-visible { outline: none; background: rgba(255,255,255,.05); }
+.stage:focus-visible .node { outline: 2px solid var(--amber); outline-offset: 3px; }
 .stage.selected .name { text-decoration: underline; text-underline-offset: 4px; }
 
 /* stage drawer */
