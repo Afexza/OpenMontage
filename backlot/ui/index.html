@@ -9,14 +9,14 @@
 <body>
 <div class="wrap">
   <header class="slate">
-    <div class="clapper"></div>
+    <div class="clapper" aria-hidden="true"></div>
     <div>
       <span class="wordmark">Backlot</span>
       <h1>Library</h1>
     </div>
     <span class="chip" id="count"></span>
     <div class="spacer"></div>
-    <span class="live idle" id="liveBadge"><span class="dot"></span><span id="liveText">IDLE</span></span>
+    <span class="live idle" id="liveBadge" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="liveText">IDLE</span></span>
   </header>
   <div class="lib-grid" id="grid"></div>
   <p class="hint" id="empty" style="display:none">No projects yet — run a production and it will appear here.</p>

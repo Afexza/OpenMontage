@@ -30,12 +30,12 @@ applyTheme(currentTheme);
 document.getElementById("liveBadge").before(renderThemeToggle());
 
 function miniRail(states) {
-  const rail = el("div", { class: "mini-rail" });
+  const rail = el("div", { class: "mini-rail", "aria-label": "Stage progress" });
   for (const s of states) {
     const cls = s.status === "completed" ? "d"
       : s.status === "in_progress" ? "a"
       : s.status === "awaiting_human" ? "w" : "";
-    rail.append(el("i", { class: cls, title: `${s.name}: ${s.status}` }));
+    rail.append(el("i", { class: cls, title: `${s.name}: ${s.status}`, "aria-label": `${s.name}: ${s.status}`, role: "img" }));
   }
   return rail;
 }
