@@ -522,6 +522,7 @@ aside .panel:nth-of-type(1) { animation-delay: .32s } aside .panel:nth-of-type(2
   position: relative;
   cursor: pointer;
 }
+.script-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .script-preview {
   max-height: min(430px, calc(100vh - 360px));
   min-height: 320px;
@@ -782,6 +783,7 @@ aside .panel:nth-of-type(1) { animation-delay: .32s } aside .panel:nth-of-type(2
   color: var(--text-3); font-size: calc(11px * var(--fs-scale));
 }
 .narr.clip:hover { color: var(--text-1); }
+.narr.clip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 .narr.tc-note { color: var(--text-3); }
 
 .wave { display: flex; align-items: flex-end; gap: 1.5px; height: 14px; padding: 6px 3px 0; }
@@ -871,6 +873,7 @@ a.backlink:hover { color: var(--text-2); }
 /* stage nodes are interactive on the real board */
 .stage { cursor: pointer; border-radius: 8px; padding: 4px 2px; transition: background .15s; }
 .stage:hover { background: rgba(255,255,255,.025); }
+.stage:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .stage.selected .name { text-decoration: underline; text-underline-offset: 4px; }
 
 /* stage drawer */
@@ -886,6 +889,7 @@ a.backlink:hover { color: var(--text-2); }
 .drawer .drawer-head h3 { font-family: var(--mono); font-size: calc(12px * var(--fs-scale)); letter-spacing: .14em; text-transform: uppercase; }
 .drawer .drawer-head .close { margin-left: auto; cursor: pointer; color: var(--text-3); font-family: var(--mono); font-size: calc(11px * var(--fs-scale)); }
 .drawer .drawer-head .close:hover { color: var(--text-2); }
+.drawer .drawer-head .close:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 .drawer .drawer-body { padding: 14px 16px; }
 .drawer pre {
   font-family: var(--mono); font-size: calc(11px * var(--fs-scale)); line-height: 1.55; color: var(--text-2);

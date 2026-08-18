@@ -139,7 +139,11 @@ function renderRail(s) {
     const node = el("div", {
       class: `stage ${cls}${selectedStage === st.name ? " selected" : ""}${st.undeclared ? " undeclared" : ""}`,
       title: st.undeclared ? `"${st.name}" ran but isn't declared by this pipeline's manifest` : null,
+      role: "button",
+      tabindex: "0",
+      "aria-label": `Stage ${st.name}, status ${st.status}`,
       onclick: () => toggleDrawer(st.name),
+      onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDrawer(st.name); } },
     },
       el("span", { class: "line" }),
       el("span", { class: "node" }, icon),
@@ -239,7 +243,14 @@ function renderDrawer(s) {
       st.gate_skipped ? el("span", { class: "gate-chip" }, "⚑ GATE SKIPPED") : null,
       st.versions > 1 ? el("span", { class: "ver-chip" }, `v${st.versions}`) : null,
       st.timestamp ? el("span", { class: "meta", style: "font-family:var(--mono);font-size:calc(10.5px * var(--fs-scale));color:var(--text-3)" }, st.timestamp) : null,
-      el("span", { class: "close", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
+      el("span", {
+        class: "close",
+        role: "button",
+        tabindex: "0",
+        "aria-label": "Close drawer",
+        onclick: () => toggleDrawer(st.name),
+        onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDrawer(st.name); } },
+      }, "CLOSE ✕"),
     ),
     body,
   );
@@ -284,7 +295,15 @@ function renderScriptCard(s) {
         ? el("span", { class: "script-status script-draft" }, "DRAFTING")
         : null;
 
-  const card = el("div", { class: "script-card script-preview", title: "Click to expand full script", onclick: openScriptModal },
+  const card = el("div", {
+    class: "script-card script-preview",
+    title: "Click to expand full script",
+    role: "button",
+    tabindex: "0",
+    "aria-label": "Expand full script",
+    onclick: openScriptModal,
+    onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openScriptModal(); } },
+  },
     stamp,
     el("div", { class: "sp-title" }, script.title || s.title),
     el("div", { class: "sp-meta" },
@@ -778,11 +797,18 @@ function sceneCard(s, card) {
   // narration + audio — clickable to read in full (F: narration text cut off)
   if (card.narration) {
     const long = card.narration.length > 90;
-    wrap.append(el("div", {
+    const attrs = {
       class: `narr${long ? " clip" : ""}`,
       title: "Click to read the full narration",
       onclick: () => openNarrModal(card),
-    }, card.narration, long ? el("span", { class: "narr-more" }, "⤢") : null));
+    };
+    if (long) {
+      attrs.role = "button";
+      attrs.tabindex = "0";
+      attrs["aria-label"] = `Read full narration for scene ${sceneLabel(card.id)}`;
+      attrs.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openNarrModal(card); } };
+    }
+    wrap.append(el("div", attrs, card.narration, long ? el("span", { class: "narr-more" }, "⤢") : null));
   } else if (card.shot_intent || card.description) {
     wrap.append(el("div", { class: "narr tc-note" }, (card.shot_intent || card.description || "").slice(0, 110)));
   }
