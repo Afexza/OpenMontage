@@ -239,7 +239,13 @@ function renderDrawer(s) {
       st.gate_skipped ? el("span", { class: "gate-chip" }, "⚑ GATE SKIPPED") : null,
       st.versions > 1 ? el("span", { class: "ver-chip" }, `v${st.versions}`) : null,
       st.timestamp ? el("span", { class: "meta", style: "font-family:var(--mono);font-size:calc(10.5px * var(--fs-scale));color:var(--text-3)" }, st.timestamp) : null,
-      el("span", { class: "close", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
+      el("button", {
+        class: "close",
+        type: "button",
+        "aria-label": "Close stage drawer",
+        title: "Close stage drawer",
+        onclick: () => toggleDrawer(st.name),
+      }, "CLOSE ✕"),
     ),
     body,
   );
