@@ -127,7 +127,7 @@ function stageSub(st) {
 }
 
 function renderRail(s) {
-  const rail = el("nav", { class: "rail" });
+  const rail = el("nav", { class: "rail", "aria-label": "Pipeline stages" });
   let pendingIndex = 1;
   for (const st of s.stages) {
     const cls = st.status === "completed" ? "done"
@@ -136,9 +136,12 @@ function renderRail(s) {
       : st.status === "failed" ? "failed" : "";
     const icon = STAGE_ICONS[st.status] || String(pendingIndex);
     if (!STAGE_ICONS[st.status]) pendingIndex += 1;
-    const node = el("div", {
+    const node = el("button", {
+      type: "button",
       class: `stage ${cls}${selectedStage === st.name ? " selected" : ""}${st.undeclared ? " undeclared" : ""}`,
       title: st.undeclared ? `"${st.name}" ran but isn't declared by this pipeline's manifest` : null,
+      "aria-label": `${st.name} stage, ${st.status.replace("_", " ")}`,
+      "aria-expanded": selectedStage === st.name ? "true" : "false",
       onclick: () => toggleDrawer(st.name),
     },
       el("span", { class: "line" }),
@@ -239,7 +242,12 @@ function renderDrawer(s) {
       st.gate_skipped ? el("span", { class: "gate-chip" }, "⚑ GATE SKIPPED") : null,
       st.versions > 1 ? el("span", { class: "ver-chip" }, `v${st.versions}`) : null,
       st.timestamp ? el("span", { class: "meta", style: "font-family:var(--mono);font-size:calc(10.5px * var(--fs-scale));color:var(--text-3)" }, st.timestamp) : null,
-      el("span", { class: "close", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
+      el("button", {
+        type: "button",
+        class: "close",
+        "aria-label": "Close stage details",
+        onclick: () => toggleDrawer(st.name),
+      }, "CLOSE ✕"),
     ),
     body,
   );
