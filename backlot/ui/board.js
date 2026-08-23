@@ -127,7 +127,7 @@ function stageSub(st) {
 }
 
 function renderRail(s) {
-  const rail = el("nav", { class: "rail" });
+  const rail = el("nav", { class: "rail", "aria-label": "Pipeline stages" });
   let pendingIndex = 1;
   for (const st of s.stages) {
     const cls = st.status === "completed" ? "done"
@@ -136,10 +136,21 @@ function renderRail(s) {
       : st.status === "failed" ? "failed" : "";
     const icon = STAGE_ICONS[st.status] || String(pendingIndex);
     if (!STAGE_ICONS[st.status]) pendingIndex += 1;
+    const isSelected = selectedStage === st.name;
     const node = el("div", {
-      class: `stage ${cls}${selectedStage === st.name ? " selected" : ""}${st.undeclared ? " undeclared" : ""}`,
+      class: `stage ${cls}${isSelected ? " selected" : ""}${st.undeclared ? " undeclared" : ""}`,
       title: st.undeclared ? `"${st.name}" ran but isn't declared by this pipeline's manifest` : null,
+      role: "button",
+      tabindex: "0",
+      "aria-label": `Stage ${st.name}: ${st.status}`,
+      "aria-expanded": isSelected ? "true" : "false",
       onclick: () => toggleDrawer(st.name),
+      onkeydown: (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleDrawer(st.name);
+        }
+      },
     },
       el("span", { class: "line" }),
       el("span", { class: "node" }, icon),
@@ -239,7 +250,12 @@ function renderDrawer(s) {
       st.gate_skipped ? el("span", { class: "gate-chip" }, "⚑ GATE SKIPPED") : null,
       st.versions > 1 ? el("span", { class: "ver-chip" }, `v${st.versions}`) : null,
       st.timestamp ? el("span", { class: "meta", style: "font-family:var(--mono);font-size:calc(10.5px * var(--fs-scale));color:var(--text-3)" }, st.timestamp) : null,
-      el("span", { class: "close", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
+      el("button", {
+        class: "close",
+        type: "button",
+        "aria-label": `Close ${st.name} stage details`,
+        onclick: () => toggleDrawer(st.name),
+      }, "CLOSE ✕"),
     ),
     body,
   );
