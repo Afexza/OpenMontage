@@ -1,0 +1,3 @@
+## 2026-08-24 - Semantic Roles and Keyboard Handlers for Custom Board Controls
+**Learning:** In custom dashboard interfaces built with vanilla JS and flexbox layout (like Backlot's stage rail and control bars), interactive `div` and `span` controls are easily overlooked by keyboard navigation and screen readers unless explicitly converted to semantic `<button>` elements or given `role="button"`, `tabindex="0"`, `aria-*` attributes, and `Enter`/`Space` key event handlers.
+**Action:** Always ensure custom interactive elements in Backlot UI components have semantic button markup or full ARIA/keyboard affordances (`role="button"`, `tabindex="0"`, `onkeydown`, and `:focus-visible` CSS rules).

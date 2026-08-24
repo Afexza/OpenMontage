@@ -139,7 +139,12 @@ function renderRail(s) {
     const node = el("div", {
       class: `stage ${cls}${selectedStage === st.name ? " selected" : ""}${st.undeclared ? " undeclared" : ""}`,
       title: st.undeclared ? `"${st.name}" ran but isn't declared by this pipeline's manifest` : null,
+      role: "button",
+      tabindex: "0",
+      "aria-label": `${st.name} stage: ${st.status.replaceAll("_", " ")}`,
+      "aria-expanded": selectedStage === st.name ? "true" : "false",
       onclick: () => toggleDrawer(st.name),
+      onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDrawer(st.name); } },
     },
       el("span", { class: "line" }),
       el("span", { class: "node" }, icon),
@@ -239,7 +244,7 @@ function renderDrawer(s) {
       st.gate_skipped ? el("span", { class: "gate-chip" }, "⚑ GATE SKIPPED") : null,
       st.versions > 1 ? el("span", { class: "ver-chip" }, `v${st.versions}`) : null,
       st.timestamp ? el("span", { class: "meta", style: "font-family:var(--mono);font-size:calc(10.5px * var(--fs-scale));color:var(--text-3)" }, st.timestamp) : null,
-      el("span", { class: "close", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
+      el("button", { class: "close", type: "button", "aria-label": "Close drawer", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
     ),
     body,
   );
@@ -284,7 +289,15 @@ function renderScriptCard(s) {
         ? el("span", { class: "script-status script-draft" }, "DRAFTING")
         : null;
 
-  const card = el("div", { class: "script-card script-preview", title: "Click to expand full script", onclick: openScriptModal },
+  const card = el("div", {
+    class: "script-card script-preview",
+    title: "Click to expand full script",
+    role: "button",
+    tabindex: "0",
+    "aria-label": "Expand full script modal",
+    onclick: openScriptModal,
+    onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openScriptModal(); } },
+  },
     stamp,
     el("div", { class: "sp-title" }, script.title || s.title),
     el("div", { class: "sp-meta" },
@@ -980,7 +993,7 @@ function renderReplayBar(s) {
     // collapsed: just the entry button
     return el("div", { class: "replay-bar", style: "justify-content:flex-end" },
       el("span", { class: "rp-time" }, "scrub the whole run"),
-      el("span", { class: "rp-btn", onclick: startReplay }, "▶ REPLAY RUN"));
+      el("button", { class: "rp-btn", type: "button", "aria-label": "Replay run", onclick: startReplay }, "▶ REPLAY RUN"));
   }
   const pos = (replay.t - replay.t0) / Math.max(1, replay.t1 - replay.t0);
   const timeLabel = el("span", { class: "rp-time" },
@@ -991,9 +1004,10 @@ function renderReplayBar(s) {
       .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   };
   return el("div", { class: "replay-bar" },
-    el("span", { class: "rp-btn", onclick: toggleReplayPlay }, replay.playing ? "❚❚" : "▶"),
+    el("button", { class: "rp-btn", type: "button", "aria-label": replay.playing ? "Pause replay" : "Play replay", onclick: toggleReplayPlay }, replay.playing ? "❚❚" : "▶"),
     el("input", {
       type: "range", min: "0", max: "1000", value: String(Math.round(pos * 1000)),
+      "aria-label": "Replay timeline position",
       // A full render() would destroy this slider mid-drag: while dragging,
       // only pause + track the time label; re-render the board on release.
       onpointerdown: () => { replay.playing = false; },
@@ -1001,7 +1015,7 @@ function renderReplayBar(s) {
       onchange: (e) => { setT(e.target.value); render(); },
     }),
     timeLabel,
-    el("span", { class: "rp-btn", onclick: stopReplay }, "✕ LIVE"),
+    el("button", { class: "rp-btn", type: "button", "aria-label": "Return to live view", onclick: stopReplay }, "✕ LIVE"),
   );
 }
 
