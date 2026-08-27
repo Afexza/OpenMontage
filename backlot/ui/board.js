@@ -239,7 +239,7 @@ function renderDrawer(s) {
       st.gate_skipped ? el("span", { class: "gate-chip" }, "⚑ GATE SKIPPED") : null,
       st.versions > 1 ? el("span", { class: "ver-chip" }, `v${st.versions}`) : null,
       st.timestamp ? el("span", { class: "meta", style: "font-family:var(--mono);font-size:calc(10.5px * var(--fs-scale));color:var(--text-3)" }, st.timestamp) : null,
-      el("span", { class: "close", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
+      el("button", { class: "close", type: "button", "aria-label": "Close stage details", onclick: () => toggleDrawer(st.name) }, "CLOSE ✕"),
     ),
     body,
   );
@@ -532,7 +532,7 @@ function openScriptModal() {
   if (!script) return;
   modal.innerHTML = "";
   modal.append(
-    el("span", { class: "modal-close", onclick: closeModal }, "ESC · CLOSE"),
+    el("button", { class: "modal-close", type: "button", "aria-label": "Close script modal", onclick: closeModal }, "ESC · CLOSE"),
     el("div", { class: "modal-page" },
       el("div", { class: "script-card", style: "cursor:default" },
         el("div", { class: "sp-title" }, script.title || state.title),
@@ -550,7 +550,7 @@ function openNarrModal(card) {
   const meta = [sceneLabel(card.id), card.section_label, fmtDuration(card.duration_seconds)]
     .filter(Boolean).join(" · ");
   modal.append(
-    el("span", { class: "modal-close", onclick: closeModal }, "ESC · CLOSE"),
+    el("button", { class: "modal-close", type: "button", "aria-label": "Close narration modal", onclick: closeModal }, "ESC · CLOSE"),
     el("div", { class: "modal-page" },
       el("div", { class: "script-card", style: "cursor:default" },
         el("div", { class: "sp-meta" }, meta),
@@ -980,7 +980,7 @@ function renderReplayBar(s) {
     // collapsed: just the entry button
     return el("div", { class: "replay-bar", style: "justify-content:flex-end" },
       el("span", { class: "rp-time" }, "scrub the whole run"),
-      el("span", { class: "rp-btn", onclick: startReplay }, "▶ REPLAY RUN"));
+      el("button", { class: "rp-btn", type: "button", "aria-label": "Replay run", onclick: startReplay }, "▶ REPLAY RUN"));
   }
   const pos = (replay.t - replay.t0) / Math.max(1, replay.t1 - replay.t0);
   const timeLabel = el("span", { class: "rp-time" },
@@ -991,9 +991,16 @@ function renderReplayBar(s) {
       .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   };
   return el("div", { class: "replay-bar" },
-    el("span", { class: "rp-btn", onclick: toggleReplayPlay }, replay.playing ? "❚❚" : "▶"),
+    el("button", {
+      class: "rp-btn",
+      type: "button",
+      "aria-label": replay.playing ? "Pause replay" : "Play replay",
+      title: replay.playing ? "Pause replay" : "Play replay",
+      onclick: toggleReplayPlay,
+    }, replay.playing ? "❚❚" : "▶"),
     el("input", {
       type: "range", min: "0", max: "1000", value: String(Math.round(pos * 1000)),
+      "aria-label": "Replay timeline position",
       // A full render() would destroy this slider mid-drag: while dragging,
       // only pause + track the time label; re-render the board on release.
       onpointerdown: () => { replay.playing = false; },
@@ -1001,7 +1008,7 @@ function renderReplayBar(s) {
       onchange: (e) => { setT(e.target.value); render(); },
     }),
     timeLabel,
-    el("span", { class: "rp-btn", onclick: stopReplay }, "✕ LIVE"),
+    el("button", { class: "rp-btn", type: "button", "aria-label": "Exit replay to live view", title: "Exit replay", onclick: stopReplay }, "✕ LIVE"),
   );
 }
 
