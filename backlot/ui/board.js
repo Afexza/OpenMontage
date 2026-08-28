@@ -788,13 +788,27 @@ function sceneCard(s, card) {
   }
   const narrAudio = card.audio.find((a) => a.exists && (a.type === "narration" || a.type === "audio"));
   if (narrAudio) {
-    const wave = el("div", { class: "wave", style: "cursor:pointer", title: "Play narration" });
-    waveBars(wave, card.id + narrAudio.path);
-    wave.append(el("span", { class: "wv-time" }, narrAudio.duration_seconds ? fmtDuration(narrAudio.duration_seconds) : "♪"));
-    wave.onclick = () => {
+    const playAudio = () => {
       player.src = mediaURL(s.project_id, narrAudio.path);
       player.play();
     };
+    const wave = el("div", {
+      class: "wave",
+      style: "cursor:pointer",
+      title: "Play narration",
+      role: "button",
+      tabindex: "0",
+      "aria-label": `Play narration for ${sceneLabel(card.id)}`,
+      onclick: playAudio,
+      onkeydown: (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          playAudio();
+        }
+      },
+    });
+    waveBars(wave, card.id + narrAudio.path);
+    wave.append(el("span", { class: "wv-time" }, narrAudio.duration_seconds ? fmtDuration(narrAudio.duration_seconds) : "♪"));
     wrap.append(wave);
   }
   return wrap;
