@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "project_id": "pip-the-penguin-snowy-dance",
+  "pipeline_type": "character-animation",
+  "stage": "script",
+  "status": "completed",
+  "timestamp": "2026-08-15T10:11:33.171416+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "script": {
+      "version": "1.0",
+      "title": "ToonTots: Pip the Penguin Snowy Dance",
+      "total_duration_seconds": 50,
+      "sections": [
+        {
+          "id": "s1",
+          "label": "Clip 1: The Snowy Entrance",
+          "text": "Look! Little Pip the baby penguin waddles out of a cozy igloo into a snowy winter wonderland!",
+          "start_seconds": 0.0,
+          "end_seconds": 10.0,
+          "speaker_directions": "Cheerful and enthusiastic"
+        },
+        {
+          "id": "s2",
+          "label": "Clip 2: The Silly Penguin Dance",
+          "text": "Time for a silly penguin dance! Wiggle left, wiggle right, flap those tiny wings!",
+          "start_seconds": 10.0,
+          "end_seconds": 20.0,
+          "speaker_directions": "Playful and bouncy"
+        },
+        {
+          "id": "s3",
+          "label": "Clip 3: Friends Join the Fun",
+          "text": "Here come Pips friends sliding on their bellies! One, two, three friends join the line!",
+          "start_seconds": 20.0,
+          "end_seconds": 30.0,
+          "speaker_directions": "Excited and inviting"
+        },
+        {
+          "id": "s4",
+          "label": "Clip 4: The Snow Sparkle Circle",
+          "text": "Hold wings and spin in a circle! Round and round, creating a swirling galaxy of snow sparkles!",
+          "start_seconds": 30.0,
+          "end_seconds": 40.0,
+          "speaker_directions": "Whimsical and energetic"
+        },
+        {
+          "id": "s5",
+          "label": "Clip 5: Rainbow Finale & Wave",
+          "text": "Look at the beautiful pastel rainbow! Wave goodbye to Pip and dance with your friends!",
+          "start_seconds": 40.0,
+          "end_seconds": 50.0,
+          "speaker_directions": "Warm and celebratory"
+        }
+      ]
+    }
+  }
+}

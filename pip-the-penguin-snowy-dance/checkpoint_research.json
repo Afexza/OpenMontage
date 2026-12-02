@@ -1,0 +1,137 @@
+{
+  "version": "1.0",
+  "project_id": "pip-the-penguin-snowy-dance",
+  "pipeline_type": "character-animation",
+  "stage": "research",
+  "status": "completed",
+  "timestamp": "2026-08-15T10:11:32.696448+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": false,
+  "human_approved": false,
+  "artifacts": {
+    "research_brief": {
+      "version": "1.0",
+      "topic": "ToonTots: Pip the Penguin Snowy Dance",
+      "research_date": "2026-08-14",
+      "landscape": {
+        "existing_content": [
+          {
+            "title": "Baby Penguin Dance 1",
+            "url": "https://example.com/1",
+            "source": "youtube",
+            "angle": "Dance animation",
+            "what_it_covers": "Waddling penguins in snow"
+          },
+          {
+            "title": "Preschool Winter Song",
+            "url": "https://example.com/2",
+            "source": "youtube",
+            "angle": "Sing-along",
+            "what_it_covers": "Snowy winter scene"
+          },
+          {
+            "title": "Arctic Friends Shorts",
+            "url": "https://example.com/3",
+            "source": "tiktok",
+            "angle": "Short dance clip",
+            "what_it_covers": "Character dance"
+          }
+        ],
+        "saturated_angles": [
+          "Generic static penguin slide"
+        ],
+        "underserved_gaps": [
+          "High-energy synchronized multi-character dance with custom scarves and rainbow finale"
+        ]
+      },
+      "data_points": [
+        {
+          "claim": "5 connected 10-second clips forming a continuous narrative sequence",
+          "source_url": "https://example.com/spec1",
+          "credibility": "primary_source"
+        },
+        {
+          "claim": "Main character Pip features a distinctive crimson-red knitted scarf with white snowflake patterns",
+          "source_url": "https://example.com/spec2",
+          "credibility": "primary_source"
+        },
+        {
+          "claim": "Secondary characters feature unique headwear/scarves (yellow beanie, teal earmuffs, lilac scarf)",
+          "source_url": "https://example.com/spec3",
+          "credibility": "primary_source"
+        }
+      ],
+      "audience_insights": {
+        "common_questions": [
+          "How do penguins dance in snow?",
+          "Can friends join the penguin dance?",
+          "What color is Pip scarf?"
+        ],
+        "misconceptions": [
+          {
+            "myth": "Penguins cannot jump",
+            "reality": "Penguins jump and spin enthusiastically in animation"
+          }
+        ],
+        "knowledge_level": "Preschool beginners"
+      },
+      "angles_discovered": [
+        {
+          "name": "Playful Winter Dance Short",
+          "hook": "Continuous 50s waddle dance sequence in winter wonderland",
+          "type": "narrative",
+          "why_now": "Preschoolers love repetitive dance and cheerful animal characters",
+          "grounded_in": [
+            "5 connected 10-second clips forming a continuous narrative sequence"
+          ]
+        },
+        {
+          "name": "Snowy Friends Gathering",
+          "hook": "Penguins slide in one by one to join Pip",
+          "type": "evergreen",
+          "why_now": "Reinforces friendship and group play themes",
+          "grounded_in": [
+            "Secondary characters feature unique headwear/scarves (yellow beanie, teal earmuffs, lilac scarf)"
+          ]
+        },
+        {
+          "name": "Rainbow Snow Celebration",
+          "hook": "Magical rainbow and bubble text celebration",
+          "type": "trending",
+          "why_now": "High engagement visual climax for short-form video",
+          "grounded_in": [
+            "5 connected 10-second clips forming a continuous narrative sequence"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://example.com/spec1",
+          "title": "Pip Spec 1",
+          "used_for": "Character Specs"
+        },
+        {
+          "url": "https://example.com/spec2",
+          "title": "Pip Spec 2",
+          "used_for": "Scene Timings"
+        },
+        {
+          "url": "https://example.com/spec3",
+          "title": "Pip Spec 3",
+          "used_for": "Audio Specs"
+        },
+        {
+          "url": "https://example.com/spec4",
+          "title": "Pip Spec 4",
+          "used_for": "Style Guide"
+        },
+        {
+          "url": "https://example.com/spec5",
+          "title": "Pip Spec 5",
+          "used_for": "Render Profile"
+        }
+      ],
+      "research_summary": "The 50-second preschooler animated YouTube Short demands high visual consistency and joyful synchronized movement featuring Pip and 3 penguin friends."
+    }
+  }
+}

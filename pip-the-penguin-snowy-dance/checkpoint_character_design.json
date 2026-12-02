@@ -1,0 +1,82 @@
+{
+  "version": "1.0",
+  "project_id": "pip-the-penguin-snowy-dance",
+  "pipeline_type": "character-animation",
+  "stage": "character_design",
+  "status": "completed",
+  "timestamp": "2026-08-15T10:11:33.457162+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "character_design": {
+      "version": "1.0",
+      "characters": [
+        {
+          "id": "pip",
+          "display_name": "Pip the Penguin",
+          "role": "main",
+          "body_type": "chubby_baby_penguin",
+          "style": "3d_pixar_vector",
+          "required_emotions": [
+            "joyful",
+            "excited",
+            "playful"
+          ],
+          "required_actions": [
+            "waddle",
+            "wiggle",
+            "spin_360",
+            "circle_dance",
+            "wave"
+          ]
+        },
+        {
+          "id": "friend_yellow_beanie",
+          "display_name": "Yellow Beanie Friend",
+          "role": "secondary",
+          "body_type": "chubby_baby_penguin",
+          "style": "3d_pixar_vector",
+          "required_emotions": [
+            "happy"
+          ],
+          "required_actions": [
+            "slide_belly",
+            "line_dance",
+            "circle_dance"
+          ]
+        },
+        {
+          "id": "friend_teal_earmuffs",
+          "display_name": "Teal Earmuffs Friend",
+          "role": "secondary",
+          "body_type": "chubby_baby_penguin",
+          "style": "3d_pixar_vector",
+          "required_emotions": [
+            "happy"
+          ],
+          "required_actions": [
+            "slide_belly",
+            "line_dance",
+            "circle_dance"
+          ]
+        },
+        {
+          "id": "friend_lilac_scarf",
+          "display_name": "Lilac Scarf Friend",
+          "role": "secondary",
+          "body_type": "chubby_baby_penguin",
+          "style": "3d_pixar_vector",
+          "required_emotions": [
+            "happy"
+          ],
+          "required_actions": [
+            "slide_belly",
+            "line_dance",
+            "circle_dance"
+          ]
+        }
+      ]
+    }
+  }
+}

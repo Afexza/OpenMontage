@@ -1,0 +1,83 @@
+{
+  "version": "1.0",
+  "project_id": "pip-the-penguin-snowy-dance",
+  "pipeline_type": "character-animation",
+  "stage": "rig_plan",
+  "status": "completed",
+  "timestamp": "2026-08-15T10:11:33.761020+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": false,
+  "human_approved": false,
+  "artifacts": {
+    "rig_plan": {
+      "version": "1.0",
+      "characters": [
+        {
+          "character_id": "pip",
+          "rig_type": "svg_rig",
+          "parts": [
+            {
+              "id": "body",
+              "kind": "body",
+              "layer": 1
+            },
+            {
+              "id": "head",
+              "kind": "head",
+              "layer": 2
+            },
+            {
+              "id": "left_wing",
+              "kind": "wing",
+              "layer": 0
+            },
+            {
+              "id": "right_wing",
+              "kind": "wing",
+              "layer": 0
+            }
+          ],
+          "joints": {
+            "head": {
+              "pivot": [
+                0.5,
+                0.3
+              ]
+            }
+          },
+          "layers": [
+            "background",
+            "wings",
+            "body",
+            "head",
+            "accessories"
+          ],
+          "required_poses": [
+            "idle",
+            "waddle",
+            "wave"
+          ]
+        }
+      ]
+    },
+    "pose_library": {
+      "version": "1.0",
+      "characters": [
+        {
+          "character_id": "pip",
+          "poses": {
+            "idle": {
+              "description": "Standing cheerfully with slight breathing scale"
+            },
+            "waddle": {
+              "description": "Tilted 5 deg left/right"
+            },
+            "wave": {
+              "description": "Right wing waving up and down"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

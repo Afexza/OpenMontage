@@ -1,0 +1,121 @@
+{
+  "version": "1.0",
+  "project_id": "pip-the-penguin-snowy-dance",
+  "pipeline_type": "character-animation",
+  "stage": "edit",
+  "status": "completed",
+  "timestamp": "2026-08-15T10:11:34.984030+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": false,
+  "human_approved": false,
+  "artifacts": {
+    "edit_decisions": {
+      "version": "1.0",
+      "render_runtime": "remotion",
+      "cuts": [
+        {
+          "id": "cut_1",
+          "source": "scene_1",
+          "in_seconds": 0.0,
+          "out_seconds": 10.0
+        },
+        {
+          "id": "cut_2",
+          "source": "scene_2",
+          "in_seconds": 0.0,
+          "out_seconds": 10.0
+        },
+        {
+          "id": "cut_3",
+          "source": "scene_3",
+          "in_seconds": 0.0,
+          "out_seconds": 10.0
+        },
+        {
+          "id": "cut_4",
+          "source": "scene_4",
+          "in_seconds": 0.0,
+          "out_seconds": 10.0
+        },
+        {
+          "id": "cut_5",
+          "source": "scene_5",
+          "in_seconds": 0.0,
+          "out_seconds": 10.0
+        }
+      ],
+      "composition_mode": "atelier",
+      "bespoke": {
+        "entry": "src/compositions/PipPenguin/PipIndex.tsx",
+        "composition_id": "PipPenguinDance",
+        "art_direction": "3D Pixar-style 2D vector translation, pastel winter palette, warm daylight"
+      }
+    },
+    "action_timeline": {
+      "version": "1.0",
+      "fps": 30,
+      "scenes": [
+        {
+          "scene_id": "scene_1",
+          "start_seconds": 0.0,
+          "end_seconds": 10.0,
+          "actions": [
+            {
+              "at_seconds": 0.0,
+              "character_id": "pip",
+              "action": "waddle_out_igloo"
+            }
+          ]
+        },
+        {
+          "scene_id": "scene_2",
+          "start_seconds": 10.0,
+          "end_seconds": 20.0,
+          "actions": [
+            {
+              "at_seconds": 10.0,
+              "character_id": "pip",
+              "action": "silly_dance_360_spin"
+            }
+          ]
+        },
+        {
+          "scene_id": "scene_3",
+          "start_seconds": 20.0,
+          "end_seconds": 30.0,
+          "actions": [
+            {
+              "at_seconds": 20.0,
+              "character_id": "pip",
+              "action": "friends_belly_slide"
+            }
+          ]
+        },
+        {
+          "scene_id": "scene_4",
+          "start_seconds": 30.0,
+          "end_seconds": 40.0,
+          "actions": [
+            {
+              "at_seconds": 30.0,
+              "character_id": "pip",
+              "action": "circle_sparkle_dance"
+            }
+          ]
+        },
+        {
+          "start_seconds": 40.0,
+          "end_seconds": 50.0,
+          "actions": [
+            {
+              "at_seconds": 40.0,
+              "character_id": "pip",
+              "action": "rainbow_wave_goodbye"
+            }
+          ],
+          "scene_id": "scene_5"
+        }
+      ]
+    }
+  }
+}

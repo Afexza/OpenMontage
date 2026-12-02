@@ -1,0 +1,164 @@
+{
+  "version": "1.0",
+  "project_id": "pip-the-penguin-snowy-dance",
+  "pipeline_type": "character-animation",
+  "stage": "proposal",
+  "status": "completed",
+  "timestamp": "2026-08-15T10:11:32.852797+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "proposal_packet": {
+      "version": "1.0",
+      "concept_options": [
+        {
+          "id": "c1",
+          "title": "Pip the Penguin Snowy Dance Short",
+          "hook": "Dance with Pip in a magical winter wonderland!",
+          "narrative_structure": "story",
+          "visual_approach": "3D Pixar-style kids animation, bright pastel winter landscape with SVG rigged penguins",
+          "suggested_playbook": "flat-motion-graphics",
+          "target_audience": "Preschoolers (Ages 2-5)",
+          "target_platform": "youtube",
+          "target_duration_seconds": 50,
+          "key_points": [
+            "Pip waddles out of an igloo and starts a silly penguin dance",
+            "Three penguin friends join Pip and dance in harmony with rainbow finale"
+          ],
+          "core_message": "Dancing with friends makes winter magical!",
+          "cta": "Dance with your friends!",
+          "tone": "playful and cheerful",
+          "grounded_in": [
+            "5 connected 10-second clips forming a continuous narrative sequence"
+          ],
+          "why_this_works": "Preschoolers respond strongly to repetitive dance movements and cheerful characters."
+        },
+        {
+          "id": "c2",
+          "title": "Snowy Friends Gathering",
+          "hook": "Look who is sliding into the snowy dance party!",
+          "narrative_structure": "journey",
+          "visual_approach": "Character sliding sequences building up to a group dance",
+          "suggested_playbook": "flat-motion-graphics",
+          "target_audience": "Preschoolers (Ages 2-5)",
+          "target_platform": "youtube",
+          "target_duration_seconds": 50,
+          "key_points": [
+            "Penguins arrive one by one",
+            "Group circle dance climax"
+          ],
+          "core_message": "Everyone is welcome to join the dance!",
+          "cta": "Join the fun!",
+          "tone": "welcoming and joyful",
+          "grounded_in": [
+            "Secondary characters feature unique headwear/scarves"
+          ],
+          "why_this_works": "Character introductions build curiosity and engagement."
+        },
+        {
+          "id": "c3",
+          "title": "Rainbow Snow Celebration",
+          "hook": "When penguins dance, a magical rainbow appears!",
+          "narrative_structure": "analogy",
+          "visual_approach": "Vibrant snow sparkles and rainbow particle effects over animated penguins",
+          "suggested_playbook": "flat-motion-graphics",
+          "target_audience": "Preschoolers (Ages 2-5)",
+          "target_platform": "youtube",
+          "target_duration_seconds": 50,
+          "key_points": [
+            "Snow sparkles swirl as penguins spin",
+            "Pastel rainbow arcs across the sky"
+          ],
+          "core_message": "Movement creates magic!",
+          "cta": "DANCE WITH YOUR FRIENDS!",
+          "tone": "magical and energetic",
+          "grounded_in": [
+            "5 connected 10-second clips forming a continuous narrative sequence"
+          ],
+          "why_this_works": "High visual magic appeal for short-form retention."
+        }
+      ],
+      "selected_concept": {
+        "concept_id": "c1",
+        "rationale": "Matches the exact reference specification for ToonTots: Pip the Penguin Snowy Dance."
+      },
+      "production_plan": {
+        "pipeline": "character-animation",
+        "playbook": "flat-motion-graphics",
+        "stages": [
+          {
+            "stage": "character_design",
+            "approach": "Build 4 vector SVG penguin character rigs",
+            "tools": [
+              {
+                "tool_name": "character_spec_generator",
+                "role": "generate specs",
+                "available": true
+              }
+            ]
+          },
+          {
+            "stage": "compose",
+            "approach": "Render full composition with React / Remotion physics and audio mixing",
+            "tools": [
+              {
+                "tool_name": "video_compose",
+                "role": "render final mp4",
+                "available": true
+              }
+            ]
+          }
+        ],
+        "delivery_promise": {
+          "promise_type": "motion_led",
+          "motion_required": true,
+          "source_required": false,
+          "tone_mode": "playful",
+          "quality_floor": "broadcast",
+          "approved_fallback": null
+        },
+        "renderer_family": "animation-first",
+        "render_runtime": "remotion",
+        "composition_mode": "atelier",
+        "art_direction": "3D Pixar-style 2D vector translation, pastel winter palette, warm daylight",
+        "music_source": {
+          "source_type": "user_library",
+          "mood_direction": "Upbeat cheerful orchestral preschool track with marimba and glockenspiel",
+          "estimated_cost_usd": 0.0
+        },
+        "voice_selection": {
+          "provider": "piper_tts",
+          "voice_id": "en_US-lessac-medium",
+          "rationale": "Offline local speech synthesis",
+          "estimated_cost_usd": 0.0,
+          "delivery_style": "cheerful child-friendly narrator",
+          "pacing_policy": "upbeat and rhythmic",
+          "sample_approval_required": false
+        }
+      },
+      "cost_estimate": {
+        "total_estimated_usd": 0.0,
+        "line_items": [
+          {
+            "tool": "piper_tts",
+            "operation": "narration",
+            "quantity": 1,
+            "estimated_usd": 0.0
+          },
+          {
+            "tool": "video_compose",
+            "operation": "remotion render",
+            "quantity": 1,
+            "estimated_usd": 0.0
+          }
+        ],
+        "budget_verdict": "within_budget"
+      },
+      "approval": {
+        "status": "approved",
+        "approved_budget_usd": 0.0
+      }
+    }
+  }
+}
